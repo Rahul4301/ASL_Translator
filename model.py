@@ -11,11 +11,8 @@ def create_knn_model(data_dir='asl_data', model_save_path='asl_knn.joblib'):
     """
     Extracts features from a pre-trained CNN and trains a KNN model.
     """
-    device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
-    # Check for Apple Silicon GPU
-    if torch.backends.mps.is_available():
-        device = torch.device("mps")
-    print(f"Using device: {device}")
+    device = torch.device("mps")
+    print("Using device: mps (Apple Silicon GPU)")
 
     # --- 1. Load pre-trained model as a feature extractor ---
     # Load a pre-trained ResNet-18
